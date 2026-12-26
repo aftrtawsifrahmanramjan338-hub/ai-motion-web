@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <title>AI Motion Studio</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">✦</span><span>AI MOTION<br><b>STUDIO</b></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav-item active" data-view="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav-item" data-view="motion">✧ <span>Motion Graphics</span></button>
+      <button class="nav-item" data-view="vfx">◈ <span>Cinematic VFX</span></button>
+      <button class="nav-item" data-view="talking">▣ <span>Talking Head Editor</span></button>
+      <button class="nav-item" data-view="library">▤ <span>Media Library</span></button>
+      <div class="sidebar-bottom">
+        <div class="storage-mini"><span class="status-dot"></span><span id="storageStatus">Storage not connected</span></div>
+        <button class="nav-item" data-view="settings">⚙ <span>Settings</span></button>
+        <button class="nav-item" id="logoutBtn" hidden>↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">CREATIVE WORKSPACE</div><h1 id="pageTitle">Dashboard</h1></div>
+        <div class="top-actions"><span class="user-chip" id="userChip">Guest mode</span><button class="outline-btn" id="authOpen">Login / Sign up</button></div>
+      </header>
+
+      <section class="view active" id="dashboardView">
+        <div class="hero">
+          <div><div class="eyebrow bright">YOUR AI CREATIVE STUDIO</div><h2>Turn your ideas into<br><span>motion.</span></h2><p>Create motion graphics, cinematic visuals, and AI-assisted video edits in one workspace.</p><button class="primary-btn" data-go="motion">Start creating <b>→</b></button></div>
+          <div class="hero-art"><div class="orb orb-one"></div><div class="orb orb-two"></div><div class="hero-frame"><span>AI</span><i>MOTION<br>ENGINE</i><small>CREATIVE SYSTEM / 01</small></div></div>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h3>Creative tools</h3></div><span class="muted">Choose a workspace to begin</span></div>
+        <div class="tool-grid">
+          <button class="tool-card" data-go="motion"><span class="tool-icon purple">✧</span><h4>Motion Graphics</h4><p>Animated titles, social videos and visual storytelling.</p><span class="card-link">Open workspace ↗</span></button>
+          <button class="tool-card" data-go="vfx"><span class="tool-icon blue">◈</span><h4>Cinematic VFX</h4><p>Plan cinematic looks, effects and visual treatments.</p><span class="card-link">Open workspace ↗</span></button>
+          <button class="tool-card" data-go="talking"><span class="tool-icon orange">▣</span><h4>Talking Head Editor</h4><p>Prepare AI-assisted cuts, captions and zoom instructions.</p><span class="card-link">Open workspace ↗</span></button>
+        </div>
+        <div class="section-heading"><div><div class="eyebrow">RECENT ACTIVITY</div><h3>Recent uploads</h3></div><button class="text-btn" data-go="library">View library →</button></div>
+        <div class="empty-panel" id="recentUploads"><div class="empty-icon">＋</div><b>Your creative space is ready</b><p>Sign in and upload media to start building your library.</p></div>
+      </section>
+
+      <section class="view" id="motionView">
+        <div class="page-intro"><div class="eyebrow">AI CREATION WORKSPACE</div><h2>Motion Graphics Studio</h2><p>Upload source media and prepare your project. AI generation and rendering require configured services.</p></div>
+        <div class="workspace-grid">
+          <div class="panel"><h3>New project</h3><label>Project name<input id="projectName" placeholder="My motion project"></label><label>Visual style<select id="motionStyle"><option>Modern Motion Graphics</option><option>3D Typography</option><option>Neon Technology</option><option>Cinematic Titles</option><option>Minimal Corporate</option></select></label><label>Aspect ratio<select id="aspect"><option>16:9</option><option>9:16</option><option>1:1</option><option>4:5</option></select></label><button class="primary-btn" id="createProject">Create project</button><p class="hint" id="projectMsg">Project records will be saved to Supabase after setup.</p></div>
+          <div class="panel upload-panel"><div class="upload-symbol">⇧</div><h3>Upload your media</h3><p>Images, videos and audio. Supabase is tried first; Cloudinary is used automatically when storage fallback conditions are met.</p><input type="file" id="mediaInput" accept="image/*,video/*,audio/*" multiple><button class="primary-btn" id="uploadBtn">Choose files</button><div class="upload-progress" id="uploadProgress"></div><div id="uploadResults" class="upload-results"></div></div>
+        </div>
+      </section>
+
+      <section class="view" id="vfxView">
+        <div class="page-intro"><div class="eyebrow">VISUAL EFFECTS WORKSPACE</div><h2>Cinematic VFX</h2><p>Organize a VFX concept and prepare an AI-assisted production brief.</p></div>
+        <div class="panel"><label>Describe your visual effect<textarea id="vfxPrompt" rows="4" placeholder="Example: cinematic blue light rays, atmospheric haze, subtle particles..."></textarea></label><label>Look<select id="vfxLook"><option>Cinematic</option><option>Dark sci-fi</option><option>Documentary</option><option>Commercial</option></select></label><button class="primary-btn" id="vfxPlan">Prepare VFX brief</button><pre class="result-box" id="vfxResult">Your production brief will appear here.</pre><p class="hint">This starter prepares a brief. Actual video generation requires a connected VFX/GPU rendering service.</p></div>
+      </section>
+
+      <section class="view" id="talkingView">
+        <div class="page-intro"><div class="eyebrow">AI VIDEO WORKFLOW</div><h2>Talking Head Editor</h2><p>Generate a structured editing-plan draft for your talking-head video.</p></div>
+        <div class="panel"><label>Editing instructions<textarea id="talkingPrompt" rows="5" placeholder="Make a clean talking-head edit with pauses removed, dynamic zooms, Bengali captions and keyword highlights."></textarea></label><label>Editing style<select id="talkingStyle"><option>Clean professional</option><option>Dark premium</option><option>Trusty blue</option><option>Neon energetic</option></select></label><button class="primary-btn" id="generatePlan">Generate editing plan</button><pre class="result-box" id="planResult">Your validated plan will appear here after Claude API is configured.</pre><p class="hint">The AI plan is a draft only. A separate rendering worker is required to execute edits and export video.</p></div>
+      </section>
+
+      <section class="view" id="libraryView">
+        <div class="page-intro"><div class="eyebrow">YOUR ASSETS</div><h2>Media Library</h2><p>Uploaded media and their actual storage provider.</p></div>
+        <div class="panel"><div class="library-head"><h3>Your uploads</h3><button class="outline-btn" data-go="motion">Upload media</button></div><div id="libraryList" class="library-list"><div class="empty-panel compact">Log in to view your media library.</div></div></div>
+      </section>
+
+      <section class="view" id="settingsView">
+        <div class="page-intro"><div class="eyebrow">CONFIGURATION</div><h2>Settings & connections</h2><p>API secrets are configured in Vercel Environment Variables, not inside public website code.</p></div>
+        <div class="panel settings-list">
+          <div class="setting-row"><div><b>Supabase</b><p>Authentication, database and primary storage</p></div><span id="supabaseBadge" class="badge">Not configured</span></div>
+          <div class="setting-row"><div><b>Cloudinary</b><p>Automatic media storage fallback</p></div><span id="cloudinaryBadge" class="badge">Server key required</span></div>
+          <div class="setting-row"><div><b>Claude API</b><p>AI editing-plan generation</p></div><span id="claudeBadge" class="badge">Server key required</span></div>
+          <div class="notice"><b>Where do I add API keys?</b><p>Vercel → Your Project → Settings → Environment Variables. Add the variables listed in the included .env.example file, then redeploy.</p></div>
+        </div>
+      </section>
+      <footer>AI MOTION STUDIO <span>Creative tools for your next idea.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal"><button class="modal-close" id="authClose">×</button><div class="eyebrow">WELCOME TO YOUR STUDIO</div><h2 id="authTitle">Sign in</h2><p class="muted">Use your account to save projects and uploads.</p>
+      <div class="auth-tabs"><button class="selected" data-auth="login">Login</button><button data-auth="signup">Create account</button></div>
+      <form id="authForm"><label>Email<input id="authEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" minlength="6" required placeholder="At least 6 characters"></label><button class="primary-btn full" id="authSubmit">Login</button><p id="authMessage" class="hint"></p></form>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/config.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
